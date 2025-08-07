@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泣血的呼唤：10v10排位，魂兮归来！</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=ZCOOL+KuaiLe&display=swap');
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes backgroundPan {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 8px #d4af37, 0 0 12px #d4af37 inset; }
+            50% { box-shadow: 0 0 16px #f1dca7, 0 0 20px #f1dca7 inset; }
+            100% { box-shadow: 0 0 8px #d4af37, 0 0 12px #d4af37 inset; }
+        }
+        @keyframes numberFlash {
+            0% { transform: scale(1); color: #f1dca7; }
+            50% { transform: scale(1.5); color: #ff5722; }
+            100% { transform: scale(1); color: #f1dca7; }
+        }
+
+        body {
+            font-family: 'Georgia', 'KaiTi', 'STKaiti', serif;
+            background-color: #0a0a0a;
+            color: #c7c7c7;
+            line-height: 2.2;
+            padding: 20px;
+            max-width: 900px;
+            margin: 30px auto;
+            background-image: linear-gradient(45deg, #1a1a1a 25%, transparent 25%), linear-gradient(-45deg, #1a1a1a 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1a1a1a 75%), linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+            background-size: 20px 20px;
+            background-position: 0 0;
+            animation: backgroundPan 60s linear infinite;
+        }
+
+        .container {
+            background-color: rgba(10, 10, 10, 0.9);
+            border: 1px solid #4a2c2c;
+            padding: 40px 60px;
+            box-shadow: 0 0 40px rgba(169, 68, 66, 0.2);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .title-main {
+            font-family: 'Noto Serif SC', serif;
+            text-align: center;
+            font-size: 4.5em;
+            color: #d4af37;
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+            text-shadow: 0 0 8px #d4af37, 0 0 20px #000, 0 0 35px #000;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.6em;
+            color: #888;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        h2 {
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 2.5em;
+            color: #a94442;
+            margin-top: 50px;
+            border-bottom: 2px solid #5a3d3d;
+            padding-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1.25em;
+            text-indent: 2em;
+            margin: 30px 0;
+        }
+
+        .highlight {
+            color: #d4af37;
+            font-weight: bold;
+            text-shadow: 0 0 5px #d4af37;
+        }
+
+        .quote {
+            font-size: 1.5em;
+            text-align: center;
+            margin: 60px auto;
+            padding: 30px;
+            border: 1px dashed #a94442;
+            background-color: rgba(42, 27, 27, 0.6);
+            width: 85%;
+            font-weight: bold;
+        }
+
+        .poem {
+            text-align: center;
+            font-size: 1.4em;
+            color: #f1dca7;
+            background-color: rgba(20, 10, 10, 0.5);
+            padding: 40px;
+            margin: 50px auto;
+            border-radius: 10px;
+            border: 1px solid #6b4f4f;
+            line-height: 2.5;
+            width: 90%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .poem:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .timeline {
+            border-left: 3px dotted #555;
+            padding-left: 25px;
+            margin: 50px 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+        .timeline-item::before {
+            content: '⚔️';
+            position: absolute;
+            left: -28px;
+            top: -5px;
+            font-size: 1.5em;
+            transition: transform 0.3s ease, text-shadow 0.3s ease;
+        }
+        .timeline-item:hover::before {
+            transform: rotate(-45deg) scale(1.2);
+            text-shadow: 0 0 10px #a94442;
+        }
+
+        .final-cry {
+            text-align: center;
+            margin-top: 70px;
+            font-size: 3.5em;
+            color: #d4af37;
+            font-weight: bold;
+            letter-spacing: 8px;
+            transition: text-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .final-cry:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px #d4af37;
+        }
+
+        .interaction-zone {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            border-top: 1px solid #4a2c2c;
+        }
+
+        #sign-button {
+            background: linear-gradient(145deg, #d4af37, #a94442);
+            color: #fff;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.8em;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: pulseGlow 3s infinite;
+        }
+        #sign-button:hover {
+            transform: scale(1.1);
+            animation-play-state: paused;
+            box-shadow: 0 0 25px #f1dca7, 0 0 35px #f1dca7 inset;
+        }
+        #sign-button:disabled {
+            background: #444;
+            color: #777;
+            cursor: not-allowed;
+            animation: none;
+            box-shadow: none;
+        }
+
+        #counter {
+            margin-top: 25px;
+            font-size: 1.4em;
+            color: #c7c7c7;
+        }
+        #count-number.flash {
+            animation: numberFlash 0.5s ease-in-out;
+            display: inline-block;
+        }
+
+        .epilogue {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.3em;
+            color: #888;
+            font-style: italic;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="title-main">魂兮归来</h1>
+        <p class="subtitle">——一封来自失落战场的泣血书</p>
+
+        <h2>第一章：忆往昔，峥嵘岁月</h2>
+        <p>犹记2024年盛夏，<span class="highlight">10v10模式</span>横空出世，如惊雷乍响，为沉寂的峡谷注入了前所未有的生命力。那片广袤的战场，是我们兄弟并肩、浴血奋战的圣地。每一次十人集结的冲锋，每一次极限翻盘的狂喜，都已深深烙印在我们的记忆里。我们曾以为，那段激情燃烧的岁月，仅仅是一个开始。</p>
+
+        <h2>第二章：望如今，漫漫长夜</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <strong>2024年12月：</strong><span class="highlight">先遣测试结束。</span>我们满怀期待，静候荣光再临。
+            </div>
+            <div class="timeline-item">
+                <strong>2025年1月：</strong><span class="highlight">新模式上线。</span>我们欣喜若狂，却只见排位入口上那冰冷的<strong>“敬请期待”</strong>。我们忍了，我们等了。
+            </div>
+            <div class="timeline-item">
+                <strong>至今：</strong><span class="highlight">半年多的死寂。</span>“终极觉醒”来了，“2v2”也来了，可我们心心念念的排位，你在哪里？那四个字，从希望变成了我们无尽的梦魇。
+            </div>
+        </div>
+
+        <h2>第三章：血泪问，苍天何公</h2>
+        <p>策划，你们听到了吗？在我们苦等的时间里，你们是否早已将我们遗忘？是否还记得那些曾在10v10战场上挥洒热血的忠实玩家？我们不求新模式层出不穷，只求一片能与战友公平竞技、证明自己的净土！</p>
+        
+        <div class="quote">
+            “国家兴亡，匹夫有责。模式存亡，策划有责！<br>我们郑重呼吁，立即恢复10v10排位！”
+        </div>
+
+        <div class="poem">
+            ⭐回来吧我的10v10排位⭐<br>
+            ❤️我最骄傲的信仰❤️<br>
+            历历在目的团战<br>
+            眼泪莫名在流淌<br>
+            依稀记得进蓝区<br>
+            还有给力的龙兵<br>
+            把敌人都给打退<br>
+            熬夜冲榜也不累
+        </div>
+
+        <p>我们曾以为拥有了整个夏天，最后却发现只有回忆可供取暖。我们曾以为你们听得见我们的声音，最后却只剩下我们自己在空谷中呐喊。这等待，太久，太苦。</p>
+
+        <h1 class="final-cry">10v10排位，你在哪里？</h1>
+
+        <div class="interaction-zone">
+            <button id="sign-button">⭐ 我也在等！</button>
+            <p id="counter">已有 <span id="count-number">0</span> 位战友集结</p>
+            <p class="epilogue">我们，终将重逢于那片星光璀璨的战场。</p>
+        </div>
+    </div>
+
+    <script>
+        const signButton = document.getElementById('sign-button');
+        const countNumber = document.getElementById('count-number');
+        
+        let count = 0;
+
+        const initialCount = Math.floor(Math.random() * 5000) + 1988;
+        count = initialCount;
+        countNumber.textContent = count;
+
+        signButton.addEventListener('click', () => {
+            count++;
+            countNumber.textContent = count;
+            
+            countNumber.classList.add('flash');
+            setTimeout(() => {
+                countNumber.classList.remove('flash');
+            }, 500);
+
+            signButton.textContent = '❤️ 感谢你的呼唤！';
+            signButton.disabled = true;
+        });
+    </script>
+
+</body>
+</html>
